@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayaprakash D – Linux Administrator | DevOps Engineer</title>
+<meta name="description" content="Portfolio of Jayaprakash D – B.Sc. Computer Science graduate skilled in Linux, DevOps, Docker, Kubernetes, and AWS Cloud.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0e13;
+    --surface: #13171f;
+    --card: #1a1f2a;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00e5a0;
+    --accent2: #3d8ef8;
+    --text: #f0f2f5;
+    --muted: #8a92a3;
+    --tag-bg: rgba(0,229,160,0.1);
+    --tag-color: #00e5a0;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(11,14,19,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.01em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { padding: 6rem 2.5rem 4rem; max-width: 900px; margin: 0 auto; }
+  .hero-label { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+  .hero-label::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.2rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 540px; margin-bottom: 2.2rem; line-height: 1.7; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .badge { font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+  .badge.accent { background: var(--tag-bg); border-color: rgba(0,229,160,0.25); color: var(--accent); }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-primary { background: var(--accent); color: #0b0e13; }
+  .btn-primary:hover { background: #00ffb2; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+  /* SECTION */
+  section { max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .section-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; }
+  .section-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2.5rem; color: var(--text); }
+
+  /* SKILLS GRID */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; transition: border-color 0.2s; }
+  .skill-card:hover { border-color: rgba(0,229,160,0.3); }
+  .skill-card-icon { font-size: 20px; margin-bottom: 10px; }
+  .skill-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; font-family: 'Syne', sans-serif; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; padding-bottom: 2.5rem; position: relative; }
+  .timeline-item::after { content: ''; position: absolute; left: 139px; top: 6px; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item:last-child::after { display: none; }
+  .timeline-date { font-size: 12px; color: var(--muted); padding-top: 4px; text-align: right; line-height: 1.4; }
+  .timeline-dot { position: absolute; left: 133px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); z-index: 1; }
+  .timeline-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 3px; font-family: 'Syne', sans-serif; }
+  .timeline-org { font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .timeline-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .timeline-list li { font-size: 13px; color: var(--muted); padding-left: 14px; position: relative; line-height: 1.55; }
+  .timeline-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 2px; }
+  .cert-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 99px; background: rgba(61,142,248,0.12); border: 1px solid rgba(61,142,248,0.25); color: var(--accent2); margin-top: 8px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-2px); }
+  .project-card-top { display: flex; align-items: center; justify-content: space-between; }
+  .project-icon { font-size: 22px; }
+  .project-type { font-size: 10px; padding: 3px 8px; border-radius: 99px; background: var(--tag-bg); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); font-weight: 500; letter-spacing: 0.05em; }
+  .project-card h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+  .project-card p { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; display: flex; align-items: flex-start; gap: 12px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: rgba(61,142,248,0.35); }
+  .cert-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: rgba(61,142,248,0.1); }
+  .cert-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; font-family: 'Syne', sans-serif; }
+  .cert-card p { font-size: 12px; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .contact-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 12px; transition: border-color 0.2s; text-decoration: none; color: inherit; }
+  .contact-item:hover { border-color: rgba(0,229,160,0.3); }
+  .contact-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(0,229,160,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .contact-value { font-size: 13px; color: var(--text); font-weight: 500; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2.5rem; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+  footer span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 11px; }
+    .hero { padding: 4rem 1.2rem 3rem; }
+    section { padding: 3rem 1.2rem; }
+    .timeline-item { grid-template-columns: 90px 1fr; gap: 1rem; }
+    .timeline-item::after { left: 89px; }
+    .timeline-dot { left: 83px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">JP<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-label">Available for hire · Fresher</div>
+  <h1>Jayaprakash <span>D</span></h1>
+  <p class="hero-sub">Linux Administrator · DevOps Engineer · AWS Cloud. B.Sc. Computer Science graduate with hands-on internship experience in CI/CD, containerization, and cloud infrastructure.</p>
+  <div class="hero-badges">
+    <span class="badge accent">Linux / RHEL / CentOS</span>
+    <span class="badge accent">Docker · Kubernetes</span>
+    <span class="badge accent">AWS Cloud</span>
+    <span class="badge">Jenkins CI/CD</span>
+    <span class="badge">GitLab CI/CD</span>
+    <span class="badge">Networking · CCNA</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="mailto:jayaprakashjp2211@gmail.com">Get in touch ↗</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/jayaprakash2211" target="_blank">LinkedIn ↗</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I know</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🐧</div>
+      <h4>Linux Administration</h4>
+      <div class="tags">
+        <span class="tag">CentOS</span><span class="tag">RHEL</span><span class="tag">Ubuntu</span>
+        <span class="tag">Bash Scripting</span><span class="tag">Cron Jobs</span><span class="tag">yum/rpm/apt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <h4>CI/CD & DevOps</h4>
+      <div class="tags">
+        <span class="tag">Jenkins</span><span class="tag">GitLab CI/CD</span>
+        <span class="tag">Pipeline Automation</span><span class="tag">Build Automation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🐳</div>
+      <h4>Containers & Orchestration</h4>
+      <div class="tags">
+        <span class="tag">Docker</span><span class="tag">Dockerfile</span>
+        <span class="tag">Kubernetes</span><span class="tag">kubectl</span><span class="tag">Pod Management</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h4>AWS Cloud</h4>
+      <div class="tags">
+        <span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span>
+        <span class="tag">IAM</span><span class="tag">CloudWatch</span><span class="tag">RDS</span><span class="tag">ELB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <h4>Networking</h4>
+      <div class="tags">
+        <span class="tag">TCP/IP</span><span class="tag">VLAN</span><span class="tag">Routing</span>
+        <span class="tag">ACL</span><span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">NAT</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔀</div>
+      <h4>Version Control</h4>
+      <div class="tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span>
+        <span class="tag">Branch Mgmt</span><span class="tag">Merge Requests</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work & Education</div>
+  <div class="section-title">Experience & Background</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2026</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-title">DevOps Intern</div>
+        <div class="timeline-org">TechnoHacks Solutions Pvt. Ltd., Chennai · ISO 9001:2015</div>
+        <ul class="timeline-list">
+          <li>Configured Git repositories, branching strategies, and commit workflows for clean version control</li>
+          <li>Set up Jenkins CI/CD pipelines integrating Git for automated build and test processes</li>
+          <li>Wrote Dockerfiles, built Docker images, and managed containers for application deployment</li>
+          <li>Deployed and scaled containerized apps on Kubernetes using kubectl, Pods, and Deployments</li>
+          <li>Built end-to-end GitLab CI/CD pipelines with .gitlab-ci.yml, reducing manual deployment effort</li>
+        </ul>
+        <span class="cert-badge">Certificate ID: TH12672</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2021 – 2024</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-title">B.Sc. Computer Science</div>
+        <div class="timeline-org">Dr. R.K. Shanmugam College of Arts and Science, Kallakurichi</div>
+        <ul class="timeline-list">
+          <li>Specialized in system administration, networking, and cloud computing</li>
+          <li>Completed academic projects in Linux administration, network design, and AWS architecture</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2020 – 2021</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-title">HSC – Computer Science</div>
+        <div class="timeline-org">A.K.T. Academy Matric Hr. Sec. School</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <div class="section-title">Academic Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🖥️</div>
+        <span class="project-type">Linux Admin</span>
+      </div>
+      <h4>CentOS / RHEL System Administration</h4>
+      <p>Managed user accounts, groups, and file permissions with RBAC. Automated maintenance using cron jobs and handled package management with yum and rpm.</p>
+      <div class="tags">
+        <span class="tag">CentOS</span><span class="tag">RHEL</span><span class="tag">RBAC</span><span class="tag">Bash</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🔗</div>
+        <span class="project-type">Networking</span>
+      </div>
+      <h4>Small Office Network – Cisco Packet Tracer</h4>
+      <p>Simulated a 50-device network with VLANs, inter-VLAN routing, DHCP, ACLs, and static routing across 3 network segments. Documented IP schemes and diagrams.</p>
+      <div class="tags">
+        <span class="tag">Packet Tracer</span><span class="tag">VLAN</span><span class="tag">ACL</span><span class="tag">DHCP</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">☁️</div>
+        <span class="project-type">AWS Cloud</span>
+      </div>
+      <h4>Custom VPC Architecture on AWS</h4>
+      <p>Built a VPC with public/private subnets, NAT Gateway, EC2 with IAM least-privilege access, S3 static website (99.9% uptime), and CloudWatch alerting.</p>
+      <div class="tags">
+        <span class="tag">VPC</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">CloudWatch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <h4>DevOps Internship Certificate</h4>
+        <p>TechnoHacks Solutions · ISO 9001:2015 · Mar 2026</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <h4>CCNA Network Fundamentals</h4>
+        <p>Cisco Certified · Networking Core Skills</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <h4>AWS Cloud Services Fundamentals</h4>
+        <p>Amazon Web Services · Cloud Infrastructure</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div>
+        <h4>Cloud Computing Certification</h4>
+        <p>Core Cloud Concepts & Infrastructure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <div class="section-title">Contact</div>
+  <div class="contact-grid">
+    <a class="contact-item" href="mailto:jayaprakashjp2211@gmail.com">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <span class="contact-label">Email</span>
+        <span class="contact-value">jayaprakashjp2211@gmail.com</span>
+      </div>
+    </a>
+    <a class="contact-item" href="tel:+918438834695">
+      <div class="contact-icon">📞</div>
+      <div>
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+91 84388 34695</span>
+      </div>
+    </a>
+    <a class="contact-item" href="https://linkedin.com/in/jayaprakash2211" target="_blank">
+      <div class="contact-icon">🔗</div>
+      <div>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">jayaprakash2211</span>
+      </div>
+    </a>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <span class="contact-label">Location</span>
+        <span class="contact-value">Kallakurichi, Tamil Nadu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built for <span>Jayaprakash D</span> · Linux Administrator & Junior DevOps Engineer · 2026
+</footer>
+
+</body>
+</html>
